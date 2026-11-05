@@ -91,6 +91,9 @@ public class JSONSkinLoader extends SkinLoader {
 		serializer = new JsonSkinSerializer(lua, path -> getPath(path, filemap));
 		SkinHeader header = null;
 		try {
+			if(lua != null) {
+				lua.setDirectory(p.getParent());
+			}
 			Json json = new Json();
 			json.setIgnoreUnknownFields(true);
 			serializer.setSerializers(json, null, p);
@@ -226,11 +229,15 @@ public class JSONSkinLoader extends SkinLoader {
 		Skin skin = null;
 		SkinHeader header = loadHeader(p);
 		if(header == null) {
+			if (lua != null) lua.dispose();
 			return null;
 		}
 		header.setSkinConfigProperty(property);
 
 		try {
+			if(lua != null) {
+				lua.setDirectory(p.getParent());
+			}
 			Json json = new Json();
 			json.setIgnoreUnknownFields(true);
 
@@ -264,6 +271,7 @@ public class JSONSkinLoader extends SkinLoader {
 			logger.error("何らかの原因でJSONスキンファイルの読み込みに失敗しました");
 			e.printStackTrace();
 		}
+		if (skin == null && lua != null) lua.dispose();
 		return skin;
 	}
 

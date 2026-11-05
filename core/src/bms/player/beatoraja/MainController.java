@@ -338,9 +338,9 @@ public class MainController {
 			changeState(newState);
 		}
 		if (current.getStage() != null) {
-			Gdx.input.setInputProcessor(new InputMultiplexer(current.getStage(), input.getKeyBoardInputProcesseor()));
+			Gdx.input.setInputProcessor(new InputMultiplexer(input.getSkinMouseInput(), current.getStage(), input.getKeyBoardInputProcesseor()));
 		} else {
-			Gdx.input.setInputProcessor(input.getKeyBoardInputProcesseor());
+			Gdx.input.setInputProcessor(new InputMultiplexer(input.getSkinMouseInput(), input.getKeyBoardInputProcesseor()));
 		}
 	}
 
